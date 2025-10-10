@@ -13,7 +13,15 @@ if (!process.env.OPENROUTER_API_KEY) {
 const app = express();
 const port = 3080;
 
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "https://catatua-bot-frontend.vercel.app",
+      "http://localhost:3000",
+    ],
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 const openai = new OpenAI({
